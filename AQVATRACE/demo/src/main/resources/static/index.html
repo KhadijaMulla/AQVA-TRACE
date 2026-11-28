@@ -138,7 +138,7 @@ function wave(leak,w=700,h=150){let p='';for(let x=0;x<=w;x+=4){const t=x/w,e=Ma
 function lw(l,b){document.querySelectorAll('#inn .tabs .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('lwv').innerHTML=wave(l);$('lwt').textContent=l?'Illustrative: a leak may reflect and attenuate part of the pulse, changing its decay and adding a secondary disturbance. Concept only — needs experimental validation.':'Illustrative: in a healthy segment the pulse decays smoothly with a clean, predictable shape.'}
 lw(0,document.querySelector('#inn .tabs .btn'));
 /* ---------- auth ---------- */
-const API='http://localhost:8082/api';
+const API='/api';
 const em2=e=>e instanceof TypeError?'Cannot reach the server. Start the backend (mvn spring-boot:run) on http://localhost:8080.':e.message;
 async function api(path,method='GET',body){const s=L('at_sess');const r=await fetch(API+path,{method,headers:{'Content-Type':'application/json',...(s&&s.token?{Authorization:'Bearer '+s.token}:{})},body:body?JSON.stringify(body):undefined});
 const d=(r.headers.get('content-type')||'').includes('json')?await r.json():await r.text();
