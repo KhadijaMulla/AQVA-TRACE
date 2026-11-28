@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AquaTrace – Intelligent Water Leak Detection</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C11 11 7 15 7 20a9 9 0 0018 0c0-5-4-9-9-17z' fill='%2300D4FF'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07111F;--bg2:#0B1929;--card:#102338;--cy:#00D4FF;--aq:#18E0C1;--tx:#F4F8FC;--mu:#91A4B8;--wa:#FFB547;--da:#FF5C70;--ok:#28D7A0;--ln:rgba(145,164,184,.18)}
+body.light{--bg:#EEF4FA;--bg2:#fff;--card:#fff;--tx:#0B1929;--mu:#4D6177;--ln:rgba(11,25,41,.14)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.hide{display:none!important}
+.btn{border:1px solid var(--ln);background:transparent;padding:.6rem 1.1rem;border-radius:8px;font-weight:600;transition:.2s}
+.btn:hover{border-color:var(--cy);transform:translateY(-1px)}
+.btn.p{background:linear-gradient(135deg,var(--cy),var(--aq));color:#04121f;border:0}
+.btn.s{padding:.35rem .7rem;font-size:.82rem}
+.wrap{max-width:1160px;margin:auto;padding:0 1.4rem}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(7,17,31,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+body.light nav.top{background:rgba(238,244,250,.88)}
+nav.top .wrap{display:flex;align-items:center;gap:1.2rem;height:64px}
+.logo{display:flex;gap:.5rem;align-items:center;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.links{display:flex;gap:1.1rem;margin-left:auto;font-size:.9rem;color:var(--mu)}.links a:hover{color:var(--cy)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--ln);border-radius:6px;padding:.3rem .6rem}
+section.s{padding:5.5rem 0}.alt{background:var(--bg2)}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.035em}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.025em;margin-bottom:.8rem}
+.mu{color:var(--mu)}.cy{color:var(--cy)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:center;min-height:calc(100vh - 64px);padding:2rem 0}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.14em;color:var(--aq);border:1px solid rgba(24,224,193,.4);padding:.25rem .7rem;border-radius:99px;margin-bottom:1.2rem}
+.g{display:grid;gap:1.1rem}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:1.2rem}
+.card.glass{background:rgba(16,35,56,.6);backdrop-filter:blur(8px)}body.light .card.glass{background:#fff}
+.card h3{font-size:1.02rem;margin-bottom:.35rem}
+.stat b{display:block;font-size:1.8rem;letter-spacing:-.02em}
+.pipe{stroke-dasharray:10 8;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}
+@keyframes pulse{0%{r:6;opacity:.9}100%{r:26;opacity:0}}.ping{animation:pulse 1.8s ease-out infinite}
+.step{position:relative}.step .n{color:var(--cy);font-weight:800}
+.note{font-size:.78rem;color:var(--wa);border:1px dashed rgba(255,181,71,.5);padding:.4rem .7rem;border-radius:8px;display:inline-block;margin:.4rem 0}
+footer{border-top:1px solid var(--ln);padding:3rem 0 2rem;background:var(--bg2)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}.fg a{display:block;color:var(--mu);font-size:.9rem}.fg a:hover{color:var(--cy)}
+/* auth */
+#auth{min-height:100vh;display:grid;place-items:center;padding:1.4rem;background:radial-gradient(circle at 20% 10%,rgba(0,212,255,.16),transparent 45%),var(--bg)}
+.ab{width:min(430px,100%)}
+label{display:block;font-size:.82rem;color:var(--mu);margin:.8rem 0 .25rem}
+input,select{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:.65rem .8rem;font:inherit}
+input[type=checkbox]{width:auto}
+.msg{padding:.55rem .8rem;border-radius:8px;font-size:.85rem;margin-top:.8rem}.msg.e{background:rgba(255,92,112,.14);color:var(--da)}.msg.o{background:rgba(40,215,160,.14);color:var(--ok)}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:6px;background:none;border:0;color:var(--mu);font-size:.78rem;padding:.35rem}
+.bar{height:5px;background:var(--ln);border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;transition:.3s}
+/* app */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--bg2);border-right:1px solid var(--ln);padding:1rem .7rem;position:sticky;top:0;height:100vh;overflow:auto}
+aside .logo{padding:.4rem .6rem 1rem}
+.nv{display:flex;gap:.6rem;width:100%;text-align:left;background:none;border:0;padding:.6rem .7rem;border-radius:8px;color:var(--mu);font-size:.9rem}
+.nv:hover{background:rgba(0,212,255,.07);color:var(--tx)}.nv.on{background:rgba(0,212,255,.14);color:var(--cy)}
+header.hd{display:flex;align-items:center;gap:1rem;padding:.8rem 1.5rem;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:20;flex-wrap:wrap}
+.sp{margin-left:auto}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+main{padding:1.5rem;max-width:1300px}
+main>h2{margin-bottom:.2rem}
+.pill{font-size:.72rem;padding:.15rem .55rem;border-radius:99px;font-weight:600}
+.pill.ok{background:rgba(40,215,160,.15);color:var(--ok)}.pill.warn{background:rgba(255,181,71,.15);color:var(--wa)}.pill.leak{background:rgba(255,92,112,.15);color:var(--da)}.pill.i{background:rgba(0,212,255,.15);color:var(--cy)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-weight:600}
+.menu{position:absolute;right:0;top:110%;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:.4rem;min-width:170px;z-index:40}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:.5rem .7rem;border-radius:6px}.menu button:hover{background:rgba(0,212,255,.1)}
+.seg{cursor:pointer;transition:stroke-width .2s}.seg:hover{stroke-width:11}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}.tabs .btn.on{border-color:var(--cy);color:var(--cy)}
+.al{display:flex;gap:.8rem;align-items:flex-start;padding:.8rem;border-bottom:1px solid var(--ln)}.al.un{background:rgba(0,212,255,.05)}
+.spin{width:26px;height:26px;border:3px solid var(--ln);border-top-color:var(--cy);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--cy);padding:.7rem 1rem;border-radius:10px;z-index:99}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:90;padding:1rem}
+.modal .card{max-width:520px;width:100%}
+.layer{display:flex;gap:1rem;align-items:center;margin-bottom:.8rem;animation:in .6s both}@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+.rep{background:#fff;color:#111;padding:1.6rem;border-radius:10px}.rep th,.rep td{border-color:#ddd;color:#111}
+@media print{body *{visibility:hidden}.rep,.rep *{visibility:visible}.rep{position:absolute;left:0;top:0;width:100%}}
+@media(max-width:900px){.hero,.g2,.g3,.g4,.g5,.fg{grid-template-columns:1fr}.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:1rem;margin:0}.links.open{display:flex}.burger{display:block}
+#app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;flex-wrap:wrap}aside .logo{width:100%}.nv{width:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+
+<div id="land">
+<nav class="top"><div class="wrap"><a href="#home" class="logo" id="lg"></a>
+<div class="links" id="lk"><a href="#home">Home</a><a href="#tech">Technology</a><a href="#how">How It Works</a><a href="#inn">Innovation</a><a href="#apps">Applications</a><a href="#about">About</a></div>
+<button class="btn" onclick="showAuth('login')">Login</button><button class="btn p" onclick="showAuth('signup')">Get Started</button>
+<button class="burger" aria-label="Menu" onclick="lk.classList.toggle('open')">☰</button></div></nav>
+
+<div class="wrap" id="home"><div class="hero"><div>
+<span class="tag">INTELLIGENT WATER INFRASTRUCTURE</span>
+<h1>Find the Hidden Leak Before It Becomes a Major Loss.</h1>
+<p class="mu" style="margin:1.2rem 0 1.6rem;max-width:480px">Intelligent water infrastructure monitoring powered by multi-signal analysis and AI-guided leak localization.</p>
+<a class="btn p" href="#tech">Explore AquaTrace</a> <button class="btn" onclick="demo()">Launch Live Demo</button>
+<div class="g g3" style="margin-top:2rem"><div class="stat"><b class="cy">Pressure</b><span class="mu">Monitoring</span></div><div class="stat"><b class="cy">Flow</b><span class="mu">Analysis</span></div><div class="stat"><b class="cy">Acoustic</b><span class="mu">Signals</span></div></div>
+<div class="note">Illustrative demo visuals — not live infrastructure data</div></div>
+<div class="card glass"><svg viewBox="0 0 560 360" width="100%" role="img" aria-label="Animated pipeline with a suspected leak"><defs><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<g fill="none" stroke-linecap="round"><path d="M30 180H170L250 90H400L480 180H540M170 180L250 270H400L480 180" stroke="#0e3b57" stroke-width="12"/><path class="pipe" d="M30 180H170L250 90H400L480 180H540M170 180L250 270H400L480 180" stroke="#00D4FF" stroke-width="3"/><path class="pipe" d="M250 270H400" stroke="#FF5C70" stroke-width="4"/></g>
+<g fill="#18E0C1"><circle cx="170" cy="180" r="8"/><circle cx="250" cy="90" r="8"/><circle cx="400" cy="90" r="8"/><circle cx="480" cy="180" r="8"/><circle cx="250" cy="270" r="8"/></g>
+<circle cx="325" cy="270" r="9" fill="#FF5C70"/><circle class="ping" cx="325" cy="270" r="6" fill="none" stroke="#FF5C70" stroke-width="2"/>
+<g fill="#fff" font-size="12"><text x="285" y="305">Suspected leak · P-04</text><text x="130" y="165">P sensor</text><text x="405" y="75">Acoustic</text></g>
+<circle r="4" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M30 180H170L250 90H400L480 180H540"/></circle><circle r="4" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M170 180L250 270H400L480 180"/></circle></svg></div></div></div>
+
+<section class="s alt" id="tech"><div class="wrap"><h2>Hidden Leaks Become Visible Losses</h2><p class="mu" style="margin-bottom:1.5rem">Water escapes long before it is seen.</p>
+<div class="g g3"><div class="card"><h3>Silent waste</h3><p class="mu">Hidden leaks can remain unnoticed while water is wasted.</p></div><div class="card"><h3>Detection without location</h3><p class="mu">Abnormal usage may be detected without identifying the exact leak location.</p></div><div class="card"><h3>Costly repairs</h3><p class="mu">Repairs without localization increase time, cost, and disruption.</p></div></div>
+<h2 style="margin-top:3.5rem">Why localization is difficult</h2><div class="g g4"><div class="card"><h3>Complex networks</h3><p class="mu">Branches and loops hide signal origins.</p></div><div class="card"><h3>Limited sensors</h3><p class="mu">Coverage gaps leave segments unobserved.</p></div><div class="card"><h3>Different materials</h3><p class="mu">Pipe materials change how signals propagate.</p></div><div class="card"><h3>Environmental noise</h3><p class="mu">Traffic and pumps mask leak signatures.</p></div></div>
+<p style="margin-top:1.4rem;font-size:1.2rem" class="cy">Combine multiple signals. Move beyond relying on one measurement.</p></div></section>
+
+<section class="s" id="how"><div class="wrap"><h2>How AquaTrace works</h2><div class="g g4" style="margin-top:1.4rem" id="steps"></div></div></section>
+
+<section class="s alt" id="inn"><div class="wrap"><h2>AI-Guided Active Pipe Testing</h2><p class="mu" style="max-width:680px">Introduce a controlled, small pressure pulse into the pipeline. Observe how the wave travels and changes when a leak is present.</p><span class="note">Proposed experimental approach — requires validation</span>
+<div class="card" style="margin-top:1rem"><div class="tabs"><button class="btn s on" onclick="lw(0,this)">Normal pipe</button><button class="btn s" onclick="lw(1,this)">Suspected leak</button></div><div id="lwv"></div><p class="mu" id="lwt"></p></div></div></section>
+
+<section class="s" id="apps"><div class="wrap"><h2>Application areas</h2><div class="g g5"><div class="card"><h3>Residential buildings</h3></div><div class="card"><h3>Hospitals</h3></div><div class="card"><h3>Schools</h3></div><div class="card"><h3>Commercial buildings</h3></div><div class="card"><h3>Industrial water systems</h3></div></div>
+<h2 style="margin-top:3.5rem">Benefits</h2><div class="g g5"><div class="card mu">Earlier identification of possible leaks</div><div class="card mu">Less unnecessary inspection</div><div class="card mu">Better maintenance planning</div><div class="card mu">Reduced water wastage</div><div class="card mu">Lower potential infrastructure damage</div></div>
+<h2 style="margin-top:3.5rem">Future scope</h2><div class="g g5"><div class="card mu">Real-time monitoring</div><div class="card mu">IoT integration</div><div class="card mu">Larger-network analysis</div><div class="card mu">Predictive maintenance</div><div class="card mu">Smart water-management systems</div></div></div></section>
+
+<section class="s alt" id="about"><div class="wrap"><h2>About AquaTrace</h2><p class="mu" style="max-width:700px">AquaTrace is an AI-powered intelligent water leakage detection and localization platform that combines pressure, flow, and acoustic measurements to identify abnormal pipeline behaviour and estimate the most likely leaking pipe segment. Built for the Innovate India competition, Round 2. This frontend demonstrates the workflow with simulated data.</p></div></section>
+
+<footer><div class="wrap"><div class="fg"><div><div class="logo" id="lg2"></div><p class="mu" style="margin-top:.6rem;font-size:.9rem">Multi-signal leak detection and localization.</p></div>
+<div><a href="#home">Home</a><a href="#how">How It Works</a><a href="#inn">Innovation</a></div><div><a href="#tech">Technology</a><a href="#apps">Applications</a></div><div><a href="mailto:hello@aquatrace.example">Contact</a></div></div>
+<p class="mu" style="margin-top:2rem;font-size:.82rem">© 2026 AquaTrace. Every drop saved is a resource protected. Demo project — all data illustrative.</p></div></footer></div>
+
+<div id="auth" class="hide"><div class="card glass ab" id="ab"></div></div>
+
+<div id="app" class="hide"><aside><div class="logo" id="lg3"></div><div id="sb"></div></aside>
+<div><header class="hd"><div><b id="wel"></b><div class="mu" style="font-size:.8rem" id="clk"></div></div><span class="sp"><span class="dot"></span><span id="sst" style="font-size:.85rem">System online · DEMO DATA</span></span>
+<button class="btn s" onclick="go('alr')" aria-label="Notifications">🔔 <span id="bd"></span></button>
+<div style="position:relative"><button class="btn s" onclick="pm.classList.toggle('hide')" id="un"></button><div class="menu hide" id="pm"><button onclick="go('set')">Profile & Settings</button><button onclick="logout()">Logout</button></div></div></header>
+<main id="main"></main></div></div>
+<div id="md"></div>
+
+<script>
+const $=id=>document.getElementById(id),L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const LOGO='<svg width="28" height="28" viewBox="0 0 32 32"><path d="M16 3C11 11 7 15 7 20a9 9 0 0018 0c0-5-4-9-9-17z" fill="#00D4FF"/><path d="M11 21h4l2-3 2 4h3" stroke="#07111F" stroke-width="2" fill="none" stroke-linecap="round"/></svg>AquaTrace';
+['lg','lg2','lg3'].forEach(i=>$(i).innerHTML=LOGO);
+const rnd=(a,b)=>a+Math.random()*(b-a),f1=x=>(+x).toFixed(1);
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+/* ---------- landing ---------- */
+$('steps').innerHTML=[['01 COLLECT','Collect pressure, flow, and acoustic measurements.','M5 40h20l8-20 10 30 8-10h20'],['02 LEARN','Learn normal pipeline behaviour and compare it with a healthy-pipe reference.','M5 30q15-25 30 0t30 0'],['03 IDENTIFY','Identify unusual signal patterns.','M5 30h20l5-22 5 40 5-18h25'],['04 LOCATE','Estimate the most likely leaking pipe segment and display it on a visual dashboard.','M5 40h25l15-20h20']].map(s=>`<div class="card step"><svg viewBox="0 0 70 50" width="70"><path class="pipe" d="${s[2]}" fill="none" stroke="#00D4FF" stroke-width="3"/></svg><h3 class="cy">${s[0]}</h3><p class="mu">${s[1]}</p></div>`).join('');
+function wave(leak,w=700,h=150){let p='';for(let x=0;x<=w;x+=4){const t=x/w,e=Math.exp(-t*(leak?4.2:1.6)),y=h/2-Math.sin(x/16)*e*(h/2.4)*(leak&&t>.5?1.0:1);p+=(x?'L':'M')+x+' '+(y+(leak&&t>.55&&t<.62?Math.sin(x/3)*10*(1-(t-.55)*14):0)).toFixed(1)}return`<svg viewBox="0 0 ${w} ${h}" width="100%"><path d="${p}" fill="none" stroke="${leak?'#FF5C70':'#00D4FF'}" stroke-width="2.5" class="pipe"/><line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="#91A4B8" stroke-opacity=".3"/></svg>`}
+function lw(l,b){document.querySelectorAll('#inn .tabs .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('lwv').innerHTML=wave(l);$('lwt').textContent=l?'Illustrative: a leak may reflect and attenuate part of the pulse, changing its decay and adding a secondary disturbance. Concept only — needs experimental validation.':'Illustrative: in a healthy segment the pulse decays smoothly with a clean, predictable shape.'}
+lw(0,document.querySelector('#inn .tabs .btn'));
+/* ---------- auth ---------- */
+const API='http://localhost:8082/api';
+const em2=e=>e instanceof TypeError?'Cannot reach the server. Start the backend (mvn spring-boot:run) on http://localhost:8080.':e.message;
+async function api(path,method='GET',body){const s=L('at_sess');const r=await fetch(API+path,{method,headers:{'Content-Type':'application/json',...(s&&s.token?{Authorization:'Bearer '+s.token}:{})},body:body?JSON.stringify(body):undefined});
+const d=(r.headers.get('content-type')||'').includes('json')?await r.json():await r.text();
+if(r.status==401&&s&&s.token&&!path.startsWith('/auth/')){logout(true);throw new Error('Session expired. Please sign in again.')}
+if(!r.ok)throw new Error((d&&d.message)||'Request failed ('+r.status+')');return d}
+async function loadSegs(){const r=await api('/segments');D=r.segments.map(x=>{const i=parseInt(x.id.slice(2))-1,o=D.find(d=>d.id==x.id);return{id:x.id,a:E[i][0],b:E[i][1],st:x.status,pn:x.pressureRef,p:x.pressure,fn:x.flowRef,f:x.flow,ac:x.acoustic,h:o?o.h:Array.from({length:20},()=>rnd(.9,1.1))}})}
+async function loadAlerts(){const r=await api('/alerts');AL=r.map(a=>({id:a.id,t:a.text,s:a.severity,r:a.read,ts:a.timestamp}))}
+async function loadAll(){await Promise.all([loadSegs(),loadAlerts()])}
+function showLand(){['land','auth','app'].forEach(i=>$(i).classList.add('hide'));$('land').classList.remove('hide')}
+function showAuth(m){$('land').classList.add('hide');$('auth').classList.remove('hide');m=='login'?loginUI():signUI()}
+function pwf(id){return`<div class="pw"><input id="${id}" type="password" autocomplete="off"><button type="button" onclick="const i=$('${id}');i.type=i.type=='password'?'text':'password'">Show/Hide</button></div>`}
+function loginUI(){$('ab').innerHTML=`<div class="logo">${LOGO}</div><h2 style="margin-top:1rem">Sign in</h2><label for="le">Email</label><input id="le" type="email"><label for="lp">Password</label>${pwf('lp')}
+<div style="display:flex;justify-content:space-between;margin-top:.8rem;font-size:.85rem"><label style="margin:0"><input type="checkbox" id="rm"> Remember me</label><a href="#" class="cy" onclick="event.preventDefault();msg('Password reset needs a secure backend. In this demo, create a new account or use the demo account.','e')">Forgot password?</a></div>
+<div id="m"></div><button class="btn p" style="width:100%;margin-top:1rem" onclick="login()">Sign In</button><button class="btn" style="width:100%;margin-top:.6rem" onclick="demo()">Continue with Demo Account</button><button class="btn" style="width:100%;margin-top:.6rem" onclick="signUI()">Create New Account</button><button class="btn s" style="margin-top:.8rem" onclick="showLand()">← Back to site</button>
+<p class="mu" style="font-size:.75rem;margin-top:1rem">Accounts are saved in the MySQL database through the AquaTrace backend (passwords hashed with BCrypt). Start the backend on localhost:8080 first. Production still needs HTTPS and hardening.</p>`}
+function signUI(){$('ab').innerHTML=`<div class="logo">${LOGO}</div><h2 style="margin-top:1rem">Create account</h2><label for="sn">Full name</label><input id="sn"><label for="se">Email</label><input id="se" type="email"><label for="so">Organization</label><input id="so"><label>Password</label>${pwf('sp')}<div class="bar"><i id="pb"></i></div><small class="mu" id="pt">Use 8+ characters, mixed case, numbers, symbols</small><label>Confirm password</label>${pwf('sc')}
+<label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="tc"> I accept the terms (demo only)</label><div id="m"></div><button class="btn p" style="width:100%;margin-top:1rem" onclick="signup()">Create Account</button><button class="btn" style="width:100%;margin-top:.6rem" onclick="loginUI()">Back to Login</button>`;
+$('sp').oninput=e=>{const v=e.target.value;let s=0;if(v.length>=8)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^\w]/.test(v))s++;$('pb').style.width=s*25+'%';$('pb').style.background=['#FF5C70','#FF5C70','#FFB547','#18E0C1','#28D7A0'][s];$('pt').textContent=['Very weak','Weak','Fair','Good','Strong'][s]}}
+function msg(t,c){$('m')&&($('m').innerHTML=`<div class="msg ${c}">${t}</div>`)}
+const em=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+async function signup(){const n=$('sn').value.trim(),e=$('se').value.trim().toLowerCase(),o=$('so').value.trim(),p=$('sp').value,c=$('sc').value;
+if(!n||!e||!o||!p||!c)return msg('Please fill in every field.','e');if(!em(e))return msg('Enter a valid email address.','e');if(p.length<8||!/\d/.test(p)||!/[A-Za-z]/.test(p))return msg('Password needs 8+ characters with letters and numbers.','e');if(p!==c)return msg('Passwords do not match.','e');if(!$('tc').checked)return msg('Accept the terms to continue.','e');
+try{await api('/auth/register','POST',{name:n,email:e,organization:o,password:p});msg('Account saved to the database! Redirecting to sign in…','o');setTimeout(loginUI,1100)}catch(x){msg(em2(x),'e')}}
+async function login(){const e=$('le').value.trim().toLowerCase(),p=$('lp').value;if(!e||!p)return msg('Enter your email and password.','e');if(!em(e))return msg('Enter a valid email address.','e');
+try{const r=await api('/auth/login','POST',{email:e,password:p});S('at_sess',{n:r.user.name,e:r.user.email,o:r.user.organization,token:r.token});enter()}catch(x){msg(em2(x),'e')}}
+async function demo(){try{const r=await api('/auth/demo','POST');S('at_sess',{n:r.user.name,e:r.user.email,o:r.user.organization,token:r.token});enter()}catch(x){toast(em2(x))}}
+async function logout(q){try{if(!q)await api('/auth/logout','POST')}catch(x){}localStorage.removeItem('at_sess');stop();pm.classList.add('hide');showLand();toast(q?'Session ended':'Signed out')}
+/* ---------- data ---------- */
+const N={1:[60,210],2:[220,110],3:[220,310],4:[400,110],5:[400,310],6:[560,210],7:[740,110],8:[740,310]};
+const E=[[1,2],[1,3],[2,4],[3,5],[4,6],[5,6],[6,7],[6,8],[2,3],[4,5]];
+function seed(){return E.map((e,i)=>{const id='P-0'+(i+1);const leak=id=='P-04',w=id=='P-07'||id=='P-02';return{id,a:e[0],b:e[1],st:leak?'leak':w?'warn':'ok',pn:4.2,p:leak?3.1:w?3.8:4.2+rnd(-.1,.1),fn:12,f:leak?15.6:w?13.4:12+rnd(-.4,.4),ac:leak?72:w?48:rnd(18,28),h:Array.from({length:20},()=>rnd(.9,1.1))}})}
+let D=L('at_seg')||seed(),SR={p:[],f:[],a:[]},sim=false,cur='ov',filt='all',selSeg=null,timer=null,aiRes=L('at_ai'),pulse={run:false,t:0,seg:'P-04',raf:0};
+for(let i=0;i<30;i++)SR.p.push(4.1+rnd(-.2,.2)),SR.f.push(12+rnd(-.8,.8)),SR.a.push(rnd(20,32));
+let AL=[];
+let ST=L('at_set')||{theme:'dark',notif:true,ref:3};
+const col=s=>s=='leak'?'#FF5C70':s=='warn'?'#FFB547':'#28D7A0',lab=s=>s=='leak'?'Suspected leak':s=='warn'?'Warning':'Healthy';
+const score=s=>Math.min(99,Math.round(Math.abs(s.p-s.pn)/s.pn*60+Math.abs(s.f-s.fn)/s.fn*50+Math.max(0,s.ac-30)*.45));
+/* ---------- charts ---------- */
+function line(v,c,w=420,h=130,lo,hi){lo=lo??Math.min(...v);hi=hi??Math.max(...v);const r=(hi-lo)||1,d=v.map((y,i)=>(i?'L':'M')+(i*w/(v.length-1)).toFixed(1)+' '+(h-8-(y-lo)/r*(h-16)).toFixed(1)).join('');return`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img"><path d="${d}L${w} ${h}L0 ${h}Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2"/></svg>`}
+function donut(a){const t=a.reduce((x,y)=>x+y[0],0);let o=0;return`<svg viewBox="0 0 42 42" width="130"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#1b3550" stroke-width="5"/>${a.map(x=>{const p=x[0]/t*100,s=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${x[1]}" stroke-width="5" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${25-o}"/>`;o+=p;return s}).join('')}</svg>`}
+const cnt=()=>({ok:D.filter(s=>s.st=='ok').length,warn:D.filter(s=>s.st=='warn').length,leak:D.filter(s=>s.st=='leak').length});
+/* ---------- app shell ---------- */
+const NAV=[['ov','◈','Overview'],['net','⌬','Pipeline Network'],['sen','∿','Sensor Monitoring'],['det','◎','Leak Detection'],['ai','✦','AI Analysis'],['pulse','≈','Active Pipe Testing'],['alr','!','Alerts & Notifications'],['rep','▤','Reports'],['arch','▦','Architecture'],['set','⚙','Settings'],['out','⎋','Logout']];
+async function enter(){const s=L('at_sess');['land','auth'].forEach(i=>$(i).classList.add('hide'));$('app').classList.remove('hide');$('wel').textContent='Welcome, '+s.n.split(' ')[0];$('un').textContent=s.n;document.body.classList.toggle('light',ST.theme=='light');$('main').innerHTML='<p class="mu"><span class="spin"></span> Loading from server…</p>';
+try{await loadAll()}catch(e){if(L('at_sess'))toast(em2(e))}if(!L('at_sess'))return;go('ov');$('clk').textContent=new Date().toLocaleString();if(!window.ck)window.ck=setInterval(()=>{$('clk').textContent=new Date().toLocaleString()},1000);if(!timer)timer=setInterval(tick,2500)}
+function stop(){sim=false}
+function go(p){if(p=='out')return logout();cur=p;$('sb').innerHTML=NAV.map(n=>`<button class="nv ${n[0]==p?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');pm.classList.add('hide');$('main').innerHTML=P[p]();const un=AL.filter(a=>!a.r).length;$('bd').textContent=un||'';if(I[p])I[p]();scrollTo(0,0)}
+async function tick(){if(!L('at_sess'))return;if(!(sim||cur=='ov'))return;SR.p.push(4.1+rnd(-.35,.2)*(sim?1.3:1));SR.f.push(12+rnd(-1,1.6));SR.a.push(rnd(20,40)+(Math.random()<.1?25:0));['p','f','a'].forEach(k=>SR[k].shift());try{await loadSegs()}catch(e){}if(cur=='ov'||cur=='sen'){const sc=scrollY;$('main').innerHTML=P[cur]();I[cur]&&I[cur]();scrollTo(0,sc)}}
+const hdr=(t,s)=>`<h2>${t}</h2><p class="mu" style="margin-bottom:1rem">${s||''}</p>`,demoTag='<span class="pill i">DEMO DATA</span>';
+const P={},I={};
+P.ov=()=>{const c=cnt(),un=AL.filter(a=>!a.r).length;return hdr('Overview',`Network health at a glance ${demoTag}`)+`<div class="g g4">${[['Total Pipeline Segments',D.length,'#00D4FF'],['Healthy Segments',c.ok,'#28D7A0'],['Suspected Segments',c.warn+c.leak,'#FFB547'],['Active Alerts',un,'#FF5C70']].map(x=>`<div class="card stat"><span class="mu">${x[0]}</span><b style="color:${x[2]}">${x[1]}</b></div>`).join('')}</div>
+<div class="g g3" style="margin-top:1.1rem"><div class="card"><h3>Water flow (L/s)</h3>${line(SR.f,'#00D4FF')}</div><div class="card"><h3>Pressure (bar)</h3>${line(SR.p,'#18E0C1')}</div><div class="card"><h3>Acoustic level (dB idx)</h3>${line(SR.a,'#FFB547')}</div></div>
+<div class="g g3" style="margin-top:1.1rem"><div class="card"><h3>Pipeline status distribution</h3><div style="display:flex;gap:1rem;align-items:center">${donut([[c.ok,'#28D7A0'],[c.warn,'#FFB547'],[c.leak,'#FF5C70']])}<div class="mu" style="font-size:.85rem">Healthy ${c.ok}<br>Warning ${c.warn}<br>Leak ${c.leak}</div></div></div>
+<div class="card"><h3>Sensor connectivity</h3><p class="mu">${D.length*3-1}/${D.length*3} sensors online</p><div class="bar"><i style="width:97%;background:var(--ok)"></i></div><p class="mu" style="margin-top:.6rem;font-size:.82rem">S-11 offline (demo)</p></div>
+<div class="card"><h3>Recent activity</h3>${AL.slice(0,4).map(a=>`<div class="mu" style="font-size:.84rem;padding:.2rem 0">• ${a.t}</div>`).join('')}</div></div>
+<div class="card" style="margin-top:1.1rem"><h3>Pipeline health overview</h3>${D.map(s=>`<span class="pill ${s.st}" style="margin:.2rem;display:inline-block">${s.id} ${lab(s.st)}</span>`).join('')}</div>`};
+/* network */
+function netSVG(){return`<svg viewBox="0 0 800 420" width="100%" role="img" aria-label="Pipeline network">${D.filter(s=>filt=='all'||s.st==filt).map(s=>{const a=N[s.a],b=N[s.b],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;return`<g><line class="seg" tabindex="0" onclick="pick('${s.id}')" onkeydown="if(event.key=='Enter')pick('${s.id}')" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col(s.st)}" stroke-width="${selSeg==s.id?12:8}" stroke-linecap="round" opacity=".85"/><line class="pipe" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#fff" stroke-width="1.5" opacity=".5" pointer-events="none"/><text x="${mx}" y="${my-12}" fill="#F4F8FC" font-size="12" text-anchor="middle" pointer-events="none" style="paint-order:stroke;stroke:#07111F;stroke-width:3px">${s.id}</text></g>`}).join('')}${Object.entries(N).map(([k,v])=>`<circle cx="${v[0]}" cy="${v[1]}" r="9" fill="#07111F" stroke="#00D4FF" stroke-width="3"/><text x="${v[0]}" y="${v[1]+4}" fill="#00D4FF" font-size="9" text-anchor="middle">N${k}</text>`).join('')}</svg>`}
+P.net=()=>hdr('Pipeline Network','Click a segment for details. Arrows of white flow show direction (A→B).')+`<div class="tabs">${[['all','All segments'],['ok','Healthy'],['warn','Warning'],['leak','Suspected leak']].map(f=>`<button class="btn s ${filt==f[0]?'on':''}" onclick="filt='${f[0]}';go('net')">${f[1]}</button>`).join('')}<button class="btn p s" onclick="runNet()">Run Network Analysis</button></div><div class="g" style="grid-template-columns:2fr 1fr"><div class="card">${netSVG()}</div><div class="card" id="dp">${segDetail()}</div></div>`;
+function segDetail(){const s=D.find(x=>x.id==selSeg);if(!s)return'<p class="mu">Select a pipeline segment to see its details.</p>';return`<h3>${s.id} <span class="pill ${s.st}">${lab(s.st)}</span></h3><table><tr><td>Pressure</td><td>${f1(s.p)} bar</td></tr><tr><td>Flow rate</td><td>${f1(s.f)} L/s</td></tr><tr><td>Acoustic</td><td>${Math.round(s.ac)} idx</td></tr><tr><td>Sensors</td><td>${s.id=='P-05'?'1 offline':'All online'}</td></tr></table><p class="mu" style="font-size:.8rem;margin-top:.6rem">History (relative)</p>${line(s.h,col(s.st),300,70)}<p style="font-size:.85rem;margin-top:.5rem">${s.st=='leak'?'Pressure drop with flow surplus and elevated acoustic level — consistent with a possible leak (demo rules).':s.st=='warn'?'Moderate deviation; monitor closely.':'Readings within reference range.'}</p>`}
+function pick(id){selSeg=id;go('net')}
+function runNet(){api('/analysis/run','POST').then(async r=>{await loadAlerts();toast('Analysis done: '+r.suspectedSegment+' flagged (illustrative)');go('net')}).catch(e=>toast(em2(e)))}
+
+/* sensors */
+P.sen=()=>{const m=(t,k,u,c,rng,v)=>`<div class="card"><h3>${t} sensors</h3><div class="stat"><b style="color:${c}">${f1(v[v.length-1])} ${u}</b></div><span class="mu" style="font-size:.82rem">Normal: ${rng} · Deviation ${f1(v[v.length-1]-v.reduce((a,b)=>a+b)/v.length)} ${u}</span>${line(v,c)}<p class="mu" style="font-size:.8rem">Health: 100% · Connected · Updated ${new Date().toLocaleTimeString()}</p></div>`;
+const a=SR.a[29],f=SR.f[29];return hdr('Sensor Monitoring',`Simulated readings ${demoTag}`)+`<div class="tabs"><button class="btn p s" onclick="sim=!sim;go('sen')">${sim?'Pause Simulation':'Start Sensor Simulation'}</button><span class="mu" style="align-self:center">${sim?'Running':'Paused'}</span></div><div class="g g3">${m('Pressure','p','bar','#18E0C1','3.9–4.4 bar',SR.p)}${m('Flow','f','L/s','#00D4FF','11–13 L/s',SR.f)}${m('Acoustic','a','idx','#FFB547','<35 idx',SR.a)}</div><div class="g g3" style="margin-top:1.1rem"><div class="card"><h3>Flow indication</h3>${f>13.3?'<span class="pill warn">Abnormal flow</span>':'<span class="pill ok">Normal</span>'}</div><div class="card"><h3>Noise indication</h3><span class="pill i">Ambient noise low</span></div><div class="card"><h3>Anomaly status</h3>${a>45?'<span class="pill leak">Anomaly</span>':'<span class="pill ok">None</span>'}</div></div>`};
+/* detection + AI */
+P.det=()=>hdr('Leak Detection','Segments ranked by illustrative anomaly score '+demoTag)+`<div class="card"><table><tr><th>Segment</th><th>Pressure</th><th>Flow</th><th>Acoustic</th><th>Score</th><th>Status</th></tr>${[...D].sort((a,b)=>score(b)-score(a)).map(s=>`<tr><td>${s.id}</td><td>${f1(s.p)}</td><td>${f1(s.f)}</td><td>${Math.round(s.ac)}</td><td>${score(s)}</td><td><span class="pill ${s.st}">${lab(s.st)}</span></td></tr>`).join('')}</table></div><button class="btn p" style="margin-top:1rem" onclick="go('ai')">Open AI Analysis</button>`;
+P.ai=()=>hdr('Intelligent Leak Detection & Localization','Collect → Compare with healthy reference → Identify unusual patterns → Estimate likely segment')+`<span class="note">Simulated AI-style demonstration using illustrative rules and demo data — not a trained ML model, and the score is not validated accuracy.</span><div class="g g4" style="margin:.8rem 0">${['Collect sensor readings','Compare with healthy-pipe reference','Identify unusual signal patterns','Estimate likely leaking segment'].map((t,i)=>`<div class="card"><span class="cy">Step ${i+1}</span><p>${t}</p></div>`).join('')}</div><button class="btn p" onclick="runAI()">Run AI Leak Analysis</button><div id="air" style="margin-top:1rem">${aiRes?aiHTML(aiRes):''}</div>`;
+function aiHTML(r){const s=D.find(x=>x.id==r.id);return`<div class="card" style="border-color:var(--da)"><h3 style="font-size:1.25rem">Potential anomaly detected in Segment ${r.id}.</h3><div class="g g4" style="margin-top:.8rem"><div><span class="mu">Pressure deviation</span><b style="display:block">${f1((s.p-s.pn)/s.pn*100)}%</b></div><div><span class="mu">Flow variation</span><b style="display:block">+${f1((s.f-s.fn)/s.fn*100)}%</b></div><div><span class="mu">Acoustic anomaly</span><b style="display:block">${Math.round(s.ac)} idx</b></div><div><span class="mu">Illustrative confidence</span><b style="display:block">${r.c}%</b></div></div><p style="margin-top:.6rem">Estimated location: about ${Math.round(r.d)} m from node N${s.a} along ${s.id}.</p></div>
+<div class="card" style="margin-top:1rem"><h3>Ranked candidates</h3>${r.rank.map(x=>`<div style="display:flex;gap:.6rem;align-items:center;margin:.3rem 0"><span style="width:44px">${x[0]}</span><div class="bar" style="flex:1"><i style="width:${x[1]}%;background:${x[1]>60?'#FF5C70':x[1]>30?'#FFB547':'#28D7A0'}"></i></div><span>${x[1]}</span></div>`).join('')}</div>
+<div class="card" style="margin-top:1rem"><h3>Why This Segment Was Flagged</h3><ul class="mu" style="padding-left:1.2rem"><li>Pressure sits below the healthy reference (${f1(s.p)} vs ${s.pn} bar).</li><li>Flow is above the reference, suggesting loss between sensors.</li><li>Acoustic level exceeds the noise baseline.</li><li>Three independent signals agree, raising rank over single-signal alerts.</li></ul></div>`}
+function runAI(){const a=$('air');const st=['Collecting sensor readings…','Analyzing pressure…','Analyzing flow…','Analyzing acoustic signals…','Ranking candidate segments…'];let i=0;a.innerHTML='<div class="card"><span class="spin"></span> <span id="stp"></span></div>';$('stp').textContent=st[0];const iv=setInterval(()=>{i++;if(i<st.length)return $('stp')&&($('stp').textContent=st[i]);clearInterval(iv);api('/analysis/run','POST').then(async r=>{await loadSegs();await loadAlerts();aiRes={id:r.suspectedSegment,c:r.illustrativeConfidence,d:r.estimatedOffsetMeters,rank:r.ranking.map(x=>[x.segment,x.score])};S('at_ai',aiRes);a.innerHTML=aiHTML(aiRes)}).catch(e=>{a.innerHTML='<div class="msg e">'+em2(e)+'</div>'})},700)}
+/* pulse */
+P.pulse=()=>hdr('AI-Guided Active Pipe Testing','A proposed approach: inject a small controlled pressure pulse and observe how the wave travels and changes if a leak is present.')+`<span class="note">Concept Simulation – Experimental Validation Required</span><div class="tabs" style="align-items:center"><select id="ps" style="width:auto" onchange="pulse.seg=this.value;resetP()">${D.map(s=>`<option ${s.id==pulse.seg?'selected':''}>${s.id}</option>`).join('')}</select><button class="btn p s" onclick="startP()">Start pressure pulse</button><button class="btn s" onclick="pulse.run=false">Pause simulation</button><button class="btn s" onclick="resetP()">Reset simulation</button></div>
+<div class="card"><svg id="psv" viewBox="0 0 700 90" width="100%"><rect x="20" y="35" width="660" height="20" rx="10" fill="#0e3b57" id="prect"/><circle id="pdot" cx="20" cy="45" r="9" fill="#00D4FF"/><circle id="pleak" cx="470" cy="45" r="7" fill="#FF5C70" class="hide"/></svg><div id="pg"></div></div>
+<div class="g g2" style="margin-top:1rem"><div class="card"><h3>Healthy pipe</h3>${wave(0)}<p class="mu">Smooth decay, clean shape.</p></div><div class="card"><h3>Simulated leak</h3>${wave(1)}<p class="mu">Faster attenuation and a secondary disturbance near the leak position (illustrative).</p></div></div>`;
+I.pulse=()=>{resetP()};
+function resetP(){cancelAnimationFrame(pulse.raf);pulse.run=false;pulse.t=0;drawP()}
+function startP(){if(pulse.run)return;pulse.run=true;const step=()=>{if(!pulse.run||cur!='pulse')return;pulse.t+=.006;if(pulse.t>1)pulse.t=1,pulse.run=false;drawP();if(pulse.run)pulse.raf=requestAnimationFrame(step)};step()}
+function drawP(){if(!$('pdot'))return;const s=D.find(x=>x.id==pulse.seg),lk=s.st=='leak';$('pdot').setAttribute('cx',20+pulse.t*660);$('prect').setAttribute('fill',col(s.st)+'66');$('pleak').classList.toggle('hide',!lk);const n=Math.floor(pulse.t*120);let d='';for(let i=0;i<=n;i++){const t=i/120,x=i/120*700,e=Math.exp(-t*(lk?4:1.6)),y=75-Math.sin(i/2.2)*e*60-(lk&&t>.68&&t<.8?Math.sin(i)*8:0);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}$('pg').innerHTML=`<svg viewBox="0 0 700 150" width="100%"><path d="${d}" fill="none" stroke="${lk?'#FF5C70':'#00D4FF'}" stroke-width="2.5"/><text x="8" y="14" fill="#91A4B8" font-size="11">Pressure vs time — ${s.id} (${lk?'suspected leak':'healthy'} scenario, illustrative)</text></svg>`}
+/* alerts */
+let af='all';
+const refAl=p=>p.then(loadAlerts).then(()=>go('alr')).catch(e=>toast(em2(e)));
+const markOne=id=>refAl(api('/alerts/'+id+'/read','POST')),markAll=()=>refAl(Promise.all(AL.filter(a=>!a.r).map(a=>api('/alerts/'+a.id+'/read','POST')))),clearAl=()=>refAl(api('/alerts','DELETE'));
+P.alr=()=>hdr('Alerts & Notifications','Stored in MySQL')+`<div class="tabs">${['all','danger','warn','info'].map(f=>`<button class="btn s ${af==f?'on':''}" onclick="af='${f}';go('alr')">${f=='all'?'All':f=='danger'?'Critical':f=='warn'?'Warning':'Info'}</button>`).join('')}<button class="btn s" onclick="markAll()">Mark all read</button><button class="btn s" onclick="clearAl()">Clear notifications</button></div><div class="card" style="padding:0">${AL.filter(a=>af=='all'||a.s==af).map(a=>`<div class="al ${a.r?'':'un'}"><span class="pill ${a.s=='danger'?'leak':a.s=='warn'?'warn':'i'}">${a.s}</span><div style="flex:1">${a.t}<div class="mu" style="font-size:.76rem">${new Date(a.ts).toLocaleString()}</div></div>${a.r?'':`<button class="btn s" onclick="markOne(${a.id})">Mark as read</button>`}</div>`).join('')||'<p class="mu" style="padding:1rem">No notifications. New alerts appear after analysis runs.</p>'}</div>`;
+/* reports */
+let rg={from:'',to:'',seg:'all',type:'Pipeline health report'};
+const rows=()=>D.filter(s=>rg.seg=='all'||s.id==rg.seg);
+P.rep=()=>hdr('Reports & Analytics','Based on simulated data only')+`<div class="card"><div class="g g4"><div><label>Report</label><select id="rt" onchange="rg.type=this.value;go('rep')">${['Pipeline health report','Sensor monitoring report','Suspected leak report','Historical anomaly report'].map(t=>`<option ${t==rg.type?'selected':''}>${t}</option>`).join('')}</select></div><div><label>From</label><input type="date" id="rf" value="${rg.from}" onchange="rg.from=this.value"></div><div><label>To</label><input type="date" id="rto" value="${rg.to}" onchange="rg.to=this.value"></div><div><label>Segment</label><select onchange="rg.seg=this.value;go('rep')"><option value="all">All</option>${D.map(s=>`<option ${s.id==rg.seg?'selected':''}>${s.id}</option>`).join('')}</select></div></div><div class="tabs"><button class="btn p s" onclick="window.print()">Generate printable report</button><button class="btn s" onclick="csv()">Export CSV</button></div></div>
+<div class="rep" style="margin-top:1rem"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #00a8cc;padding-bottom:.6rem"><b style="font-size:1.3rem;color:#0b5c75">AquaTrace</b><span>${rg.type}</span></div><p style="font-size:.85rem;margin:.6rem 0">Period: ${rg.from||'—'} to ${rg.to||'—'} · Generated ${new Date().toLocaleString()} · Prepared for ${L('at_sess').o}<br><b>Note:</b> Generated from simulated demo data. No physical testing was performed.</p><table><tr><th>Segment</th><th>Pressure (bar)</th><th>Flow (L/s)</th><th>Acoustic</th><th>Score</th><th>Condition</th></tr>${rows().map(s=>`<tr><td>${s.id}</td><td>${f1(s.p)}</td><td>${f1(s.f)}</td><td>${Math.round(s.ac)}</td><td>${score(s)}</td><td>${lab(s.st)}</td></tr>`).join('')}</table><p style="margin-top:.8rem;font-size:.85rem">Summary: ${rows().length} segments · ${rows().filter(s=>s.st=='ok').length} healthy · ${rows().filter(s=>s.st=='warn').length} warning · ${rows().filter(s=>s.st=='leak').length} suspected</p></div>`;
+async function csv(){try{const s=L('at_sess');const r=await fetch(API+'/reports/csv'+(rg.seg!='all'?'?segment='+rg.seg:''),{headers:{Authorization:'Bearer '+s.token}});if(!r.ok)throw new Error('Export failed ('+r.status+')');const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='aquatrace-report.csv';a.click();toast('CSV exported')}catch(e){toast(em2(e))}}
+/* architecture */
+P.arch=()=>hdr('Technical Architecture','Proposed system architecture. This frontend demonstrates the workflow with simulated data.')+[['1 Sensing Layer','Pressure sensors, flow sensors, acoustic sensors.'],['2 Data Processing Layer','Collect and organize sensor measurements.'],['3 Intelligence Layer','Healthy-pipe reference comparison, anomaly identification, multi-signal analysis, and leak localization.'],['4 Storage Layer','Store sensor measurements, historical data, and analysis results.'],['5 Visualization & Action Layer','Display pipeline condition, suspected leak locations, alerts, reports, and maintenance information.']].map((l,i)=>`<div class="layer" style="animation-delay:${i*.15}s"><div class="card" style="flex:1;border-left:4px solid var(--cy)"><h3 class="cy">${l[0]}</h3><span class="mu">${l[1]}</span></div>${i<4?'<span class="cy">▼</span>':''}</div>`).join('');
+/* settings */
+P.set=()=>{const s=L('at_sess');return hdr('Settings')+`<div class="g g2"><div class="card"><h3>User profile</h3><label>Name</label><input id="sn2" value="${s.n}"><label>Email</label><input value="${s.e}" disabled><h3 style="margin-top:1rem">Organization</h3><input id="so2" value="${s.o}"><br><br><button class="btn p s" onclick="saveP()">Save profile</button></div>
+<div class="card"><h3>Preferences</h3><label>Theme</label><select onchange="ST.theme=this.value;S('at_set',ST);document.body.classList.toggle('light',ST.theme=='light')"><option value="dark" ${ST.theme=='dark'?'selected':''}>Dark</option><option value="light" ${ST.theme=='light'?'selected':''}>Light</option></select><label style="display:flex;gap:.5rem"><input type="checkbox" ${ST.notif?'checked':''} onchange="ST.notif=this.checked;S('at_set',ST)"> Enable notifications</label><label>Dashboard refresh (seconds)</label><select onchange="ST.ref=+this.value;S('at_set',ST)">${[2,3,5].map(v=>`<option ${ST.ref==v?'selected':''}>${v}</option>`).join('')}</select><br><br><button class="btn s" onclick="resetDemo()">Reset demo data</button> <button class="btn s" onclick="logout()">Logout</button></div></div>`};
+async function resetDemo(){if(!confirm('Clear all alerts and the cached analysis?'))return;try{localStorage.removeItem('at_ai');aiRes=null;await api('/alerts','DELETE');await loadAlerts();toast('Demo data reset');go('set')}catch(e){toast(em2(e))}}
+function saveP(){const s=L('at_sess');s.n=$('sn2').value.trim()||s.n;s.o=$('so2').value.trim()||s.o;S('at_sess',s);$('un').textContent=s.n;$('wel').textContent='Welcome, '+s.n.split(' ')[0];toast('Profile saved')}
+/* boot */
+{const bs=L('at_sess');if(bs&&bs.token)enter();else localStorage.removeItem('at_sess')}
+</script></body></html>
